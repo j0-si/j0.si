@@ -3,6 +3,7 @@ export default {
   
 
   serviceName: "j0.si",
+  title: "j0.si",
     
   frontendHost: "",
   backendHost: "",
