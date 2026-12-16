@@ -52,5 +52,11 @@ export default defineNuxtConfig({
     ]
   },
 
-  modules: ['@nuxt/fonts', '@nuxt/icon']
+  modules: ['@nuxt/fonts', '@nuxt/icon'],
+
+  app: {
+    head: {
+      title: config.title || "",
+    },
+  },
 })
