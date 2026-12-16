@@ -3,6 +3,7 @@ export default {
   port: 1051,
 
   serviceName: "j0.si",
+  title: "j0.si",
 
   frontendHost: "https://j0.si",
   backendHost: "http://localhost:8051",
