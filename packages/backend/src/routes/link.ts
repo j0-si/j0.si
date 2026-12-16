@@ -5,7 +5,7 @@ import logger from '../utils/logger'
 
 const elysia = new Elysia();
 
-async function linkHandler({ params, status }: Context) {
+async function linkHandler({ params, status, server, request }: Context) {
   
   if (!params.id) return status(400, {
     error: true, 
@@ -25,7 +25,7 @@ async function linkHandler({ params, status }: Context) {
   
   if (link?.id) visitLink(link.id);
 
-  logger.info(`access /${link.id} ${JSON.stringify(link, null, 2)}`)
+  logger.info(`${server?.requestIP(request)?.address} access /${link.id} ${JSON.stringify(link, null, 2)}`)
 
   return { error: false, ...link };
 }

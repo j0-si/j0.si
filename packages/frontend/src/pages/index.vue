@@ -8,7 +8,7 @@ const api = useApi();
 const runtimeConfig = useRuntimeConfig()
 
 const providedUrl = ref('');
-const customId = ref('');
+const customId = ref<string>('');
 const visitLimit = ref(0);
 const expiresIn = ref<number>(0);
 const expiresAt = ref<string>(dayjs().format('YYYY-MM-DDTHH:mm'));
@@ -16,8 +16,6 @@ const isCaseSensitive = ref(true);
 const expireDateType = ref("after");
 const expiresAtMin = ref("")
 const expiresAfterCustom = ref(false)
-
-const expiresAtInputElement = ref(null)
 
 const serviceName = runtimeConfig.public.serviceName;
 const frontendHost = runtimeConfig.public.frontendHost;
@@ -140,7 +138,7 @@ watch(expireDateType, (newType, oldType) => {
   expiresAt.value = dayjs().format('YYYY-MM-DDTHH:mm')
 })
 
-watch(customId, (newCustomId) => {
+watch(customId, (newCustomId: string) => {
   // force caseSensitive if no ID is provided
   if (!newCustomId) {
     isCaseSensitive.value = true

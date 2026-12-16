@@ -4,7 +4,7 @@ import logger from '../utils/logger'
 
 const elysia = new Elysia();
 
-elysia.post("/shorten", async ({ body, set }) => {
+elysia.post("/shorten", async ({ body, set, server, request }) => {
   try {
     validateLinks()
 
@@ -69,7 +69,7 @@ elysia.post("/shorten", async ({ body, set }) => {
       return result;
     }
 
-    logger.info(`shorten /${result.link?.id} ${JSON.stringify(result, null, 2)}`)
+    logger.info(`${server?.requestIP(request)?.address} shorten /${result.link?.id} ${JSON.stringify(result, null, 2)}`)
 
     return result;
   } catch (error) {
