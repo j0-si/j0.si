@@ -17,15 +17,15 @@
     "@elysiajs/cors": "^1.4.3",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "dotenv": "^17.4.2",
-    "elysia": "latest",
+    "dotenv": "^18.0.10",
+    "elysia": "^1.4.32",
     "pg": "^8.23.1",
     "robots-parser": "^3.1.2"
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
-    "bun-types": "latest",
-    "prisma": "^7.10.1"
+    "bun-types": "^1.4.5",
+    "prisma": "^8.0.0-rc.43"
   },
   "module": "src/index.js"
 }

@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
+import { useNuxt } from 'nuxt/kit'
 import tailwindcss from '@tailwindcss/vite'
 import prodRuntimeConfig from './config'
 import devRuntimeConfig from './config.dev'
@@ -8,7 +9,6 @@ const config = process.env.NODE_ENV === "production" ?
   prodRuntimeConfig : devRuntimeConfig;
 
 export default defineNuxtConfig({
-  compatibilityDate: '2025-05-15',
   devtools: { enabled: true },
 
   css: [
@@ -44,7 +44,7 @@ export default defineNuxtConfig({
     }
   },
 
-  srcDir: "./src",
+  srcDir: "app/",
 
   vite: {
     plugins: [
@@ -53,6 +53,17 @@ export default defineNuxtConfig({
   },
 
   modules: ['@nuxt/fonts', '@nuxt/icon'],
+
+  hooks: {
+    'modules:done'() {
+      useNuxt().hook('components:extend', components => {
+        const icon = components.find(component => component.pascalName === 'Icon')
+        if (!icon) throw new Error('@nuxt/icon did not register the Icon component')
+        // Avoid Nuxt's broken global LazyIcon import; page-level auto-imports still work.
+        icon.global = false
+      })
+    },
+  },
 
   app: {
     head: {
