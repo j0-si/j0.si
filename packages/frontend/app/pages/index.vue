@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import ToggleSwitch from '~/components/toggleSwitch.vue';
 import type { Alert } from '~/components/alertPopup.vue';
 import type { LinkData } from '~/types/link';
+import config from "~/utils/config"
 
 const api = useApi();
 const runtimeConfig = useRuntimeConfig()
@@ -17,8 +18,8 @@ const expireDateType = ref("after");
 const expiresAtMin = ref("")
 const expiresAfterCustom = ref(false)
 
-const serviceName = runtimeConfig.public.serviceName;
-const frontendHost = runtimeConfig.public.frontendHost;
+const serviceName = config.serviceName;
+const frontendHost = config.frontendHost;
 
 const { alerts, setAlerts } = inject<{
   alerts: Ref<Alert[]>,

@@ -1,8 +1,9 @@
-import { Elysia, Context } from 'elysia'
+import { Elysia } from 'elysia'
 import { shortenRoute } from './routes/shorten'
 import { linkRoute } from './routes/link';
 import { cors } from '@elysiajs/cors'
 import { auth } from '@/utils/auth';
+import { isDiscordLoginAvailable } from './utils/authAvailability';
 
 // auth middleware (compute user and session and pass to routes)
 const betterAuth = new Elysia({ name: 'better-auth' })
@@ -37,6 +38,10 @@ app.use(betterAuth)
 app.get('/', () => {
   return "Hello, World!"
 })
+
+app.get('/auth/availability', {
+  discord: isDiscordLoginAvailable(),
+});
 
 app.listen(process.env.PORT || 8051)
 

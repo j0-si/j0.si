@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { authClient } from '~/lib/auth-client';
 
-const { data: session } = await authClient.useSession(useFetch);
+const session = authClient.useSession()
+
+const logOut = async () => {
+  await authClient.signOut()
+}
 </script>
 
 <template>
@@ -21,10 +25,15 @@ const { data: session } = await authClient.useSession(useFetch);
       </div>
       <div class="navbar-right">
         <div class="flex gap-1">
-          <input type="text" placeholder="Username" />
-          <input type="text" placeholder="Password" />
-          <button>Sign Up</button>
-          <button>Log in</button>
+
+          <div v-if="session.data">
+            {{ session.data?.user.name }}
+            <button @click="logOut">Log out</button>
+          </div>
+          <div v-else>
+            <NuxtLink to="/i/login">Log In</NuxtLink>
+          </div>
+
         </div>
       </div>
     </div>

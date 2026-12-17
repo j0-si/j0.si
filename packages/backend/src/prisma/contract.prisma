@@ -1,4 +1,12 @@
-// use prisma-8
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
 
 model Link {
   id          String @id
@@ -6,7 +14,7 @@ model Link {
   url         String
 
   caseSensitive Boolean   @default(false)
-  expiresAt     DateTime(storage: timestamp)?
+  expiresAt     DateTime?
   accessLimit   Int?
 }
 
@@ -17,7 +25,7 @@ model User {
   emailVerified Boolean   @default(false)
   image         String?
   createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @onCreate(now())
+  updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
 
@@ -30,7 +38,7 @@ model Session {
   expiresAt DateTime
   token     String
   createdAt DateTime @default(now())
-  updatedAt DateTime @onCreate(now())
+  updatedAt DateTime @updatedAt
   ipAddress String?
   userAgent String?
   userId    String
@@ -55,7 +63,7 @@ model Account {
   scope                 String?
   password              String?
   createdAt             DateTime  @default(now())
-  updatedAt             DateTime  @onCreate(now())
+  updatedAt             DateTime  @updatedAt
 
   @@index([userId])
   @@map("account")
@@ -67,7 +75,7 @@ model Verification {
   value      String
   expiresAt  DateTime
   createdAt  DateTime @default(now())
-  updatedAt  DateTime @onCreate(now())
+  updatedAt  DateTime @updatedAt
 
   @@index([identifier])
   @@map("verification")

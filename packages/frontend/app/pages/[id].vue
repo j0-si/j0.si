@@ -12,9 +12,13 @@ if (!id) throw createError({
   statusMessage: "id not found",
 })
 
-async function getLinkData(id: string): Promise<LinkData>  {
+async function getLinkData(id: string): Promise<LinkData> {
+  const headers = import.meta.server
+    ? useRequestHeaders(['cookie'])
+    : undefined
   return await api(`/link/${id}`, {
-    method: "GET"
+    method: "GET",
+    headers,
   })
 }
 

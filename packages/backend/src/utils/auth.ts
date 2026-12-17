@@ -1,10 +1,25 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { db } from "@/db";
+import { prisma } from "@/db";
+import { isDiscordLoginAvailable } from "./authAvailability";
 
 export const auth = betterAuth({
-  database: prismaAdapter(db, {
+  database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
   basePath: '/auth',
+  trustedOrigins: [process.env.HOSTNAME!],
+
+  socialProviders: {
+    // discord auth
+    ...isDiscordLoginAvailable() ? {
+      discord: {
+        clientId: process.env.DISCORD_CLIENT_ID!,
+        clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+        mapProfileToUser: (profile) => ({
+          email: profile.email ?? `${profile.id}@discord.placeholder.invalid`,
+        }),
+      }
+    } : {},
+  },
 });

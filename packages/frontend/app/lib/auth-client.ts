@@ -6,6 +6,7 @@ const config = process.env.NODE_ENV === "production" ?
   prodRuntimeConfig : devRuntimeConfig;
 
 export const authClient = createAuthClient({
-  baseURL: config.backendHost
+  baseURL: config.backendHost,
+  basePath: "/auth",
 });
 export const { signIn, signUp, signOut, useSession } = authClient;

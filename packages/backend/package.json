@@ -8,22 +8,21 @@
     "dev": "bun run --env-file=.env.dev --watch src/index.ts",
     "studio": "prisma studio",
     "studio:dev": "bun run --env-file=.env.dev prisma studio",
-    "db:migrate:dev": "bun run --env-file=.env.dev prisma db migrate",
-    "db:migrate": "prisma db migrate",
+    "db:migrate:dev": "bun run --env-file=.env.dev prisma migrate dev",
+    "db:migrate": "prisma migrate deploy",
     "db:update:dev": "bun run --env-file=.env.dev prisma db update",
     "db:update": "prisma db update",
     "migrate": "bun run migrate.ts",
     "migrate:dev": "bun run --env-file=.env.dev migrate.ts",
     "contract:emit": "prisma contract emit",
-    "contract:emit:dev": "bun run --env-file=.env.dev prisma contract emit"
+    "contract:emit:dev": "bun run --env-file=.env.dev prisma contract emit",
+    "db:generate": "prisma generate",
+    "db:generate:dev": "bun run --env-file=.env.dev prisma generate"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.3",
-    "@prisma/orm-family-sql": "^8.0.0-rc.28",
-    "@prisma/orm-framework": "^8.0.0-rc.28",
-    "@prisma/orm-postgres": "^8.0.0-rc.28",
-    "@prisma/orm-target-postgres": "^8.0.0-rc.28",
-    "@prisma/orm-toolchain": "^8.0.0-rc.28",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "7",
     "better-auth": "^1.7.30",
     "dotenv": "^18.0.10",
     "elysia": "^1.4.32",
@@ -35,7 +34,7 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "bun-types": "^1.4.5",
-    "prisma": "^8.0.0-rc.43"
+    "prisma": "^7.10.1"
   },
   "module": "src/index.js"
 }

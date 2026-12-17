@@ -26,3 +26,4 @@ logs
 # config
 config.ts
 config.dev.ts
+!app/utils/config.ts

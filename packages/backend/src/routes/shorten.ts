@@ -1,11 +1,16 @@
 import { Elysia } from 'elysia'
 import { createLink, isLinkDead, validateLinks, type Link } from '../utils/link'
 import logger from '../utils/logger'
+import { auth } from '@/utils/auth';
 
 const elysia = new Elysia();
 
 elysia.post("/shorten", async ({ body, set, server, request }) => {
   try {
+    const session = await auth.api.getSession({
+      headers: request.headers,
+    });
+  
     validateLinks()
 
     let { id, url, caseSensitive, expiresAt: rawExpiresAt, expiresIn, accessLimit } = body as {
@@ -69,7 +74,7 @@ elysia.post("/shorten", async ({ body, set, server, request }) => {
       return result;
     }
 
-    logger.info(`${server?.requestIP(request)?.address} shorten /${result.link?.id} ${JSON.stringify(result, null, 2)}`)
+    logger.info(`${session ? `${session.user.name} (${session.user.id})` : server?.requestIP(request)?.address} shorten /${result.link?.id} ${JSON.stringify(result, null, 2)}`)
 
     return result;
   } catch (error) {

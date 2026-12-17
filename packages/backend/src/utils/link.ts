@@ -1,8 +1,7 @@
 import robotsParser from "robots-parser";
-import { db } from '../db'
+import { prisma } from '@/db'
 import config from "./config";
 import { randomstr, random } from './random'
-import { and } from "@prisma/orm-family-sql/orm-client";
 
 export const idRegex = /^(?!\.)(?=.*[\p{L}\p{Nd}\-_\.]+)(?!.*\.{2,}).*(?<!\+)$/iu
 export interface Link {
@@ -59,20 +58,23 @@ export async function isLinkDead(url: string): Promise<boolean> {
 }
 
 export async function getLink(id: string, caseSensitive: boolean = false) {
-  let result = await db.orm.public.Link.whereUnique({ id }).first()
+  let result = await prisma.link.findUnique({ where: { id } })
 
   if (!result && !caseSensitive) {
-    result = await db.orm.public.Link.where({
+    result = await prisma.link.findFirst({ where: {
       idLowercase: id.toLowerCase(),
       caseSensitive: false
-    }).first()
+    } })
   }
 
   return result || undefined
 }
 
 export async function removeLink(id: string) {
-  const deleted = await db.orm.public.Link.where({ id }).delete()
+  // todo: implement remove func
+  const deleted = await prisma.link.delete({
+    where: { id }
+  })
 
   return deleted
 }
@@ -80,12 +82,25 @@ export async function removeLink(id: string) {
 export async function validateLinks() {
 
   // Delete expired links
-  await db.orm.public.Link.where(l => l.expiresAt.lt(new Date())).deleteAll()
+  await prisma.link.deleteMany({
+    where: {
+      expiresAt: {
+        // less than (new Date())
+        lt: new Date(),
+      }
+    }
+  })
 
   // Delete over-accessed links
-  await db.orm.public.Link.where(l => 
-    and(l.accessLimit.isNotNull(), l.accessLimit.lte(0))
-  ).deleteAll();
+  await prisma.link.deleteMany({
+    where: {
+      accessLimit: {
+        lte: 0,
+        not: null,
+      }
+    }
+  })
+
 }
 
 export async function visitLink(id: string) {
@@ -97,10 +112,19 @@ export async function visitLink(id: string) {
   // if target.accessLimit was null, that means the target doesn't limit access count
   if (target.accessLimit === null) return target;
 
-  const updated = await db.orm.public.Link.where(l => 
-    and(l.id.eq(id), l.accessLimit.isNotNull())
-  ).update({
-    accessLimit: target.accessLimit - 1
+  const updated = await prisma.link.update({
+    where: {
+      id,
+      accessLimit: {
+        // null = unlimited
+        not: null,
+      },
+    },
+    data: {
+      accessLimit: {
+        decrement: 1
+      } 
+    },
   })
 
   return updated;
@@ -111,7 +135,9 @@ export async function checkIdAvailability(id: string, caseSensitive: boolean = t
 
   if (!existing && caseSensitive) return true;
 
-  const idDuplicate = await db.orm.public.Link.where({ idLowercase: id.toLowerCase()}).first()
+  const idDuplicate = await prisma.link.findFirst({ where: {
+    idLowercase: id.toLowerCase()
+  } });
 
   return !idDuplicate;
 }
@@ -181,7 +207,7 @@ export async function createLink(params: {
 
   if (accessLimit) data.accessLimit = accessLimit;
 
-  const link = await db.orm.public.Link.create(data);
+  const link = await prisma.link.create({ data });
 
   return { error: false, link };
 }

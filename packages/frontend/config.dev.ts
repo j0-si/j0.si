@@ -5,7 +5,7 @@ export default {
   serviceName: "j0.si",
   title: "j0.si",
 
-  frontendHost: "https://j0.si",
+  frontendHost: "http://localhost:1051",
   backendHost: "http://localhost:8051",
 
 }
