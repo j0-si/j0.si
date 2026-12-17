@@ -1,5 +1,4 @@
 import { Context, Elysia } from 'elysia'
-import { prisma } from '../prisma'
 import { getLink, isLinkDead, validateLinks, visitLink } from '../utils/link'
 import logger from '../utils/logger'
 

@@ -7,8 +7,8 @@
   --color-border: rgb(108, 117, 125);
 
   --font-default:
-  'Ubuntu Sans',
-  'Open Sans',
+    'Ubuntu Sans',
+    'Open Sans',
     Ubuntu,
     'M PLUS 1p',
     'M PLUS 2',
@@ -28,7 +28,7 @@
 }
 
 :root {
-  --navbar-height: 45px;
+  --navbar-height: 3.5rem;
 }
 
 @keyframes backgroundAnimation {
@@ -79,14 +79,14 @@ body {
     color: black;
     border: 1px solid #6c757d;
     border-radius: .375rem;
-    padding: .375rem .75rem;
+    padding: .125rem .5rem;
     outline: 0;
   }
 
   button {
     background: #1a1b2b;
     border: 1px solid #6c757d;
-    padding: .375rem .75rem;
+    padding: .125rem .5rem;
     border-radius: .375rem;
     user-select: none;
 

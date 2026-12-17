@@ -50,3 +50,12 @@ package-lock.json
 # config
 config.ts
 config.dev.ts
+
+# skills?
+.agents
+.claude
+.cursor
+.devin
+
+node_modules/
+dist/

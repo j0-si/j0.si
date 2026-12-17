@@ -1,11 +1,33 @@
+<script setup lang="ts">
+import { authClient } from '~/lib/auth-client';
+
+const { data: session } = await authClient.useSession(useFetch);
+</script>
+
 <template>
   <header>
-    <div class="navbar-brand">
-      <NuxtLink to="/" class="brand">j0.si</NuxtLink>
+    <div class="navbar-container">
+      <div class="navbar-left">
+        <div class="navbar-brand">
+          <NuxtLink to="/" class="brand">j0.si</NuxtLink>
+        </div>
+        <nav>
+          <ul class="nav-links">
+            <li>
+              <NuxtLink to="/i/supporters" class="nav-link">Supporters</NuxtLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="navbar-right">
+        <div class="flex gap-1">
+          <input type="text" placeholder="Username" />
+          <input type="text" placeholder="Password" />
+          <button>Sign Up</button>
+          <button>Log in</button>
+        </div>
+      </div>
     </div>
-    <nav>
-      <NuxtLink to="/i/supporters" class="nav-link">Supporters</NuxtLink>
-    </nav>
   </header>
 </template>
 
@@ -13,19 +35,25 @@
 <style scoped>
 header {
   width: 100dvw;
-  height: var(--navbar-height);
 
   position: sticky;
   top:  0;
   left: 0;
   background: var(--color-navbar-background);
   box-shadow: 0 0 .64rem black;
-  padding: .12rem 2.5rem;
   backdrop-filter: blur(8px);
   display: grid;
   align-items: center;
-  grid-template-columns: repeat(2, 1fr);
-  font-size: 18px;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 72rem;
+  height: var(--navbar-height);
+  padding: .12rem 2.5rem;
+  margin: 0 auto;
 }
 
 .navbar-brand {
@@ -45,10 +73,19 @@ header {
 
 nav {
   text-align: end;
+  font-size: 18px;
 }
 
 .nav-link {
   color: var(--color-gray-300);
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
 }
 
 @media (hover: hover) {

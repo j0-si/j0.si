@@ -174,12 +174,12 @@ onMounted(() => {
             type="url" 
             pattern="https?://.+" 
             placeholder="Enter a long url" 
-            class="w-[57vw] sm:rounded-e-none max-sm:w-full" 
+            class="w-[57vw] sm:rounded-e-none max-sm:w-full px-3 py-1.5" 
             v-model="providedUrl"
             required
           >
           <button
-            class="sm:rounded-s-none max-sm:mt-2" 
+            class="sm:rounded-s-none max-sm:mt-2 px-3 py-1.5" 
             type="submit"
           >Shorten long url</button>
         </div>
