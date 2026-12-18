@@ -61,7 +61,7 @@ header {
   backdrop-filter: blur(8px);
   display: grid;
   align-items: center;
-  z-index: 200000;
+  z-index: 67;
 }
 
 .navbar-container {

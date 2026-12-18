@@ -31,7 +31,7 @@ app.get('/me/links', async ({ query, request }) => {
     limit: t.Number({ minimum: 1, maximum: 100 }),
     offset: t.Optional(t.Number({ minimum: 0 })),
   }),
-  auth: true
+  auth: true,
 })
 
 export const meRoute = app;

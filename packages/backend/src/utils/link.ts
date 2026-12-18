@@ -4,7 +4,7 @@ import config from "./config";
 import { randomstr, random } from './random'
 import { getUser } from "./user";
 
-export const idRegex = /^(?!\.)(?=.*[\p{L}\p{Nd}\-_\.]+)(?!.*\.{2,}).*(?<!\+)$/iu
+export const idRegex = /^(?!\.)(?=.*[\p{L}\p{Nd}\-_\.]+)(?!.*[\/\\])(?!.*\.{2,}).*(?<!\+)$/iu
 export interface Link {
   id: string,
   url: string,
@@ -216,4 +216,12 @@ export async function createLink(params: {
   const link = await prisma.link.create({ data });
 
   return { error: false, link };
+}
+
+export async function deleteLink(id: string) {
+  const deleted = await prisma.link.delete({
+    where: { id },
+  })
+
+  return deleted
 }

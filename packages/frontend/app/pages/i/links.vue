@@ -1,15 +1,16 @@
 <script setup lang="ts">
-import { PaginationEllipsis, PaginationFirst, PaginationLast, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot } from 'reka-ui'
+import { PaginationEllipsis, PaginationFirst, PaginationLast, PaginationList, PaginationListItem, PaginationNext, PaginationPrev, PaginationRoot, DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle, DialogTrigger } from 'reka-ui'
 import config from '@/utils/config'
 
 definePageMeta({ middleware: "auth" });
 
 const api = useApi()
+const route = useRoute()
 
 const links = ref<LinkData[]>([]);
 const count = ref<number>(0);
 
-const currentPage = ref<number>(1);
+const currentPage = ref<number>(parseInt(`${route.query.page ?? 1}`));
 const limit = 10;
 
 const dateFormat = new Intl.DateTimeFormat(undefined, {
@@ -35,7 +36,20 @@ const fetchLinks = async (page?: number) => {
   })
 }
 
-fetchLinks(1);
+const deleteLink = async (id: string) => {
+  const result: LinkData = await api(`/link/${id}`, {
+    method: "DELETE",
+  })
+
+  if (result.error) {
+    console.error(result.error)
+    return;
+  }
+
+  fetchLinks(currentPage.value);
+}
+
+fetchLinks(currentPage.value);
 
 watch(currentPage, (value) => {
   fetchLinks(value);
@@ -50,21 +64,60 @@ watch(currentPage, (value) => {
       <div v-if="links.length <= 0">You don't have any links yet...</div>
 
       <div v-for="link of links" class="link">
-        <NuxtLink :to="`${config.frontendHost}/${link.id}`" class="inline-block" target="_blank">
-          <div class="text-2xl font-medium flex items-center">
-            {{ config.frontendHost }}/{{ link.id }}
-            <Icon name="tabler:arrow-up-right" size="24" />
+        <div>
+          <div class="grid grid-flow-col place-content-between gap-2">
+            <NuxtLink :to="`${config.frontendHost}/${link.id}`" class="inline-block" target="_blank">
+              <div class="text-2xl font-medium flex items-center gap-1">
+                <div class="wrap-anywhere">
+                  {{ config.frontendHost }}/{{ link.id }}
+                </div>
+                <div class="size-6">
+                  <Icon name="tabler:arrow-up-right" size="24" />
+                </div>
+              </div>
+            </NuxtLink>
+            <DialogRoot>
+              <DialogTrigger class="size-10 flex justify-center items-center bg-red-500 border-red-400 hover:bg-red-400 hover:border-red-300 active:bg-red-600 active:border-red-500">
+                <Icon name="tabler:trash" size="28" />
+              </DialogTrigger>
+              <DialogPortal>
+                <DialogOverlay class="fixed inset-0 z-100 bg-black/50" />
+                <DialogContent class="fixed inset-0 z-101 top-[50%] left-[50%] w-[90vw] max-w-120 translate-x-[-50%] translate-y-[-50%] bg-(--color-dialog-background) border border-(--color-dialog-border) rounded-xl shadow-[0_0_1rem_var(--color-dialog-shadow)] p-2 text-start h-fit">
+                  <DialogTitle class="text-xl my-0 grid grid-flow-col place-content-between">
+                    <div class="px-2 py-1.5 text-nowrap overflow-hidden text-ellipsis">
+                      Delete {{ config.frontendHost }}/{{ link.id }}
+                    </div>
+                    <DialogClose aria-label="Close" class="size-10 flex justify-center items-center">
+                      <Icon name="tabler:x" size="24" />
+                    </DialogClose>
+                  </DialogTitle>
+                  <DialogDescription class="overflow-x-clip overflow-y-auto max-h-[72vh] m-4 wrap-anywhere">
+                    Are you sure you want to delete <b>{{ config.frontendHost }}/{{ link.id }}</b>?<br />
+                    Its ID will be released and available for anyone to use.
+                  </DialogDescription>
+                  <div class="flex justify-end gap-2">
+                    <DialogClose as-child>
+                      <button @click="deleteLink(link.id)">
+                        Yes, delete it.
+                      </button>
+                    </DialogClose>
+                    <DialogClose>Cancel</DialogClose>
+                  </div>
+
+                </DialogContent>
+              </DialogPortal>
+            </DialogRoot>
           </div>
-        </NuxtLink>
-          <div class="text-slate-300">
-            <div>
-              Created: {{ dateFormat.format(new Date(link.createdAt)) }}, 
-              Last updated: {{ dateFormat.format(new Date(link.updatedAt)) }}
-            </div>
-            <div>Case sensitive: {{ link.caseSensitive ? "Yes" : "No" }}</div>
-            <div v-if="link.accessLimit">Accesses remaining: {{ link.accessLimit }}</div>
-            <div v-if="link.expiresAt">Expires at: {{ dateFormat.format(new Date(link.expiresAt)) }}</div>
+        </div>
+        <div class="text-slate-300">
+          <div>
+            Created: {{ dateFormat.format(new Date(link.createdAt)) }}, 
+            Last updated: {{ dateFormat.format(new Date(link.updatedAt)) }}
           </div>
+          <div>Case sensitive: {{ link.caseSensitive ? "Yes" : "No" }}</div>
+          <div v-if="link.accessLimit">Accesses remaining: {{ link.accessLimit }}</div>
+          <div v-if="link.expiresAt">Expires at: {{ dateFormat.format(new Date(link.expiresAt)) }}</div>
+        </div>
       </div>
     </div>
 

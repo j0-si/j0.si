@@ -6,6 +6,10 @@
   --color-navbar-background: rgba(11, 13, 20, 0.72);
   --color-border: rgb(108, 117, 125);
 
+  --color-dialog-background: rgb(53, 48, 70);
+  --color-dialog-border: rgb(100, 91, 122);
+  --color-dialog-shadow: rgba(128, 120, 148, .5);
+
   --font-default:
     'Ubuntu Sans',
     'Open Sans',
