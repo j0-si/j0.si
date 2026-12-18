@@ -1,12 +1,13 @@
+import config from '~/utils/config'
 import { createAuthClient } from "better-auth/vue";
-import prodRuntimeConfig from '@/../config'
-import devRuntimeConfig from '@/../config.dev'
-
-const config = process.env.NODE_ENV === "production" ?
-  prodRuntimeConfig : devRuntimeConfig;
+import { lastLoginMethodClient } from "better-auth/client/plugins"
 
 export const authClient = createAuthClient({
   baseURL: config.backendHost,
   basePath: "/auth",
+
+  plugins: [
+    lastLoginMethodClient(),
+  ]
 });
 export const { signIn, signUp, signOut, useSession } = authClient;

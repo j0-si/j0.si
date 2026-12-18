@@ -5,6 +5,10 @@ import type { Alert } from '~/components/alertPopup.vue';
 import type { LinkData } from '~/types/link';
 import config from "~/utils/config"
 
+import { authClient } from "~/lib/auth-client";
+const { data: session } = await authClient.useSession(useFetch);
+console.log(session.value)
+
 const api = useApi();
 const runtimeConfig = useRuntimeConfig()
 
@@ -17,6 +21,7 @@ const isCaseSensitive = ref(true);
 const expireDateType = ref("after");
 const expiresAtMin = ref("")
 const expiresAfterCustom = ref(false)
+const discordLogin = ref(false);
 
 const serviceName = config.serviceName;
 const frontendHost = config.frontendHost;
@@ -127,6 +132,16 @@ async function shorten() {
       ],
     }
   ])
+
+  providedUrl.value = "";
+  customId.value = "";
+  visitLimit.value = 0;
+  expiresIn.value = 0
+  expiresAt.value = dayjs().format('YYYY-MM-DDTHH:mm')
+  isCaseSensitive.value = true
+  expireDateType.value = "after"
+  expiresAfterCustom.value = false
+  discordLogin.value = false
 }
 
 watch(expireDateType, (newType, oldType) => {
@@ -258,14 +273,16 @@ onMounted(() => {
                     />
                   </div>
 
-                  <div v-if="expiresAfterCustom" class="expires-custom">
+                  <div v-if="expiresAfterCustom" class="expires-custom text-sm text-end w-32 px-2 py-1 input">
+                    <!-- <input> is too wide, needs fix -->
                     <input
                       v-model="expiresIn"
-                      class="text-sm text-end w-32 px-2 py-1 expires-custom-input"
+                      class="expires-custom-input"
                       id="expires"
                       type="number"
                       min="0"
                     />
+                    <div>s</div>
                   </div>
 
                   <div v-else>
@@ -274,14 +291,14 @@ onMounted(() => {
                       v-model="expiresIn"
                     >
                       <option :value="0" selected>Never</option>
-                      <option :value="30 * 60 * 1e3">30 minutes</option>
-                      <option :value="60 * 60 * 1e3">1 hour</option>
-                      <option :value="3 * 60 * 60 * 1e3">3 hours</option>
-                      <option :value="6 * 60 * 60 * 1e3">6 hours</option>
-                      <option :value="12 * 60 * 60 * 1e3">12 hours</option>
-                      <option :value="24 * 60 * 60 * 1e3">1 day</option>
-                      <option :value="3 * 24 * 60 * 60 * 1e3">3 days</option>
-                      <option :value="7 * 24 * 60 * 60 * 1e3">7 days</option>
+                      <option :value="30 * 60">30 minutes</option>
+                      <option :value="60 * 60">1 hour</option>
+                      <option :value="3 * 60 * 60">3 hours</option>
+                      <option :value="6 * 60 * 60">6 hours</option>
+                      <option :value="12 * 60 * 60">12 hours</option>
+                      <option :value="24 * 60 * 60">1 day</option>
+                      <option :value="3 * 24 * 60 * 60">3 days</option>
+                      <option :value="7 * 24 * 60 * 60">7 days</option>
                       <option :value="expiresIn" disabled>Custom</option>
                     </select>
                   </div>
@@ -361,22 +378,15 @@ onMounted(() => {
 }
 
 .expires-custom {
-  display: inline-block;
-  position: relative;
-
-  &::after {
-    position: absolute;
-    content: "ms";
-    font-family: var(--font-default);
-    font-size: var(--text-sm);
-    color: black;
-    inset: 0 1.5rem 0 auto;
-    line-height: 2.125;
-  }
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: end;
 }
 
-.expires-custom-input::-webkit-inner-spin-button,
-.expires-custom-input::-webkit-inner-spin-button {
-  margin-left: 1.375rem;
+.expires-custom-input {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: end;
 }
 </style>

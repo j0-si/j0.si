@@ -6,4 +6,7 @@ export interface LinkData {
   caseSensitive: boolean;
   expiresAt?: Date;
   accessLimit?: number;
+  ownerId?: string;
+  createdAt: Date;
+  updatedAt: Date;
 }

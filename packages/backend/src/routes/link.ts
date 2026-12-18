@@ -30,7 +30,9 @@ async function linkHandler({ params, status, server, request }: Context) {
 
   logger.info(`${session ? `${session.user.name} (${session.user.id})` : server?.requestIP(request)?.address} access /${link.id} ${JSON.stringify(link, null, 2)}`)
 
-  return { error: false, ...link };
+  const { ownerId, ...returnedLink } = link;
+
+  return { error: false, ...returnedLink };
 }
 
 elysia.get('/link/:id', linkHandler)

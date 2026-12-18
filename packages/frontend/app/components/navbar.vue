@@ -24,14 +24,22 @@ const logOut = async () => {
         </nav>
       </div>
       <div class="navbar-right">
-        <div class="flex gap-1">
+        <div class="flex items-center">
+          
+          <div v-if="session.data" class="flex items-center">
+            <ul class="nav-links">
+              <li>
+              <NuxtLink to="/i/links">Links</NuxtLink>
+              </li>
+            </ul>
 
-          <div v-if="session.data">
-            {{ session.data?.user.name }}
-            <button @click="logOut">Log out</button>
+            <div class="flex items-center gap-2">
+              {{ session.data?.user.name }}
+              <button @click="logOut">Log out</button>
+            </div>
           </div>
           <div v-else>
-            <NuxtLink to="/i/login">Log In</NuxtLink>
+            <NuxtLink to="/i/login">Log in</NuxtLink>
           </div>
 
         </div>
@@ -53,6 +61,7 @@ header {
   backdrop-filter: blur(8px);
   display: grid;
   align-items: center;
+  z-index: 200000;
 }
 
 .navbar-container {
@@ -80,13 +89,14 @@ header {
   }
 }
 
-nav {
-  text-align: end;
-  font-size: 18px;
-}
-
-.nav-link {
+.nav-links {
   color: var(--color-gray-300);
+  font-size: 18px;
+  text-align: end;
+}
+.nav-links > li > a {
+  padding: .375rem .75rem;
+  margin: 0 .375rem;
 }
 
 .navbar-left,
@@ -94,7 +104,6 @@ nav {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 1rem;
 }
 
 @media (hover: hover) {

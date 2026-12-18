@@ -2,6 +2,7 @@ import { Elysia } from 'elysia'
 import { createLink, isLinkDead, validateLinks, type Link } from '../utils/link'
 import logger from '../utils/logger'
 import { auth } from '@/utils/auth';
+import { getUser } from '@/utils/user';
 
 const elysia = new Elysia();
 
@@ -61,6 +62,7 @@ elysia.post("/shorten", async ({ body, set, server, request }) => {
       expiresAt,
       expiresIn,
       accessLimit,
+      ownerId: session?.user.id,
     });
 
     if (result.error) {

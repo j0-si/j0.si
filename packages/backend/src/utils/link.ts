@@ -2,6 +2,7 @@ import robotsParser from "robots-parser";
 import { prisma } from '@/db'
 import config from "./config";
 import { randomstr, random } from './random'
+import { getUser } from "./user";
 
 export const idRegex = /^(?!\.)(?=.*[\p{L}\p{Nd}\-_\.]+)(?!.*\.{2,}).*(?<!\+)$/iu
 export interface Link {
@@ -11,6 +12,7 @@ export interface Link {
   idLowercase: string,
   expiresAt?: Date | null,
   accessLimit?: number | null,
+  ownerId?: string | null,
 }
 
 async function fetchRobots(url: string | URL): Promise<string> {
@@ -149,8 +151,11 @@ export async function createLink(params: {
   expiresAt?: Date,
   expiresIn?: number,
   accessLimit?: number,
+  ownerId?: string,
 }): Promise<{ error: string | false, link?: Link }> {
-  let { id, url, caseSensitive = true, expiresAt, expiresIn, accessLimit } = params;
+  let { id, url, caseSensitive = true, expiresAt, expiresIn, accessLimit, ownerId } = params;
+  
+  const user = ownerId ? await getUser(ownerId) : null;
 
   // Validate ID format
   if (id && !idRegex.test(id)) {
@@ -203,6 +208,7 @@ export async function createLink(params: {
     caseSensitive,
     expiresAt: finalExpiresAt,
     idLowercase: id.toLowerCase(),
+    ownerId,
   };
 
   if (accessLimit) data.accessLimit = accessLimit;

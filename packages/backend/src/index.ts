@@ -4,6 +4,7 @@ import { linkRoute } from './routes/link';
 import { cors } from '@elysiajs/cors'
 import { auth } from '@/utils/auth';
 import { isDiscordLoginAvailable } from './utils/authAvailability';
+import { meRoute } from './routes/me';
 
 // auth middleware (compute user and session and pass to routes)
 const betterAuth = new Elysia({ name: 'better-auth' })
@@ -25,8 +26,6 @@ const betterAuth = new Elysia({ name: 'better-auth' })
 
 const app = new Elysia()
 
-app.use(shortenRoute)
-app.use(linkRoute)
 app.use(cors({
   origin: process.env.HOSTNAME!,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
@@ -34,6 +33,10 @@ app.use(cors({
   allowedHeaders: ["Content-Type", "Authorization"],
 }))
 app.use(betterAuth)
+
+app.use(shortenRoute)
+app.use(linkRoute)
+app.use(meRoute)
 
 app.get('/', () => {
   return "Hello, World!"

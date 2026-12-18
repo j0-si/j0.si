@@ -3,6 +3,7 @@ import { authClient } from '~/lib/auth-client';
 import config from '~/utils/config';
 
 const api = useApi();
+const route = useRoute()
 
 const availability: {
   discord: boolean;
@@ -10,52 +11,36 @@ const availability: {
   method: "GET"
 });
 
-const { data: session } = await authClient.useSession(useFetch);
+const lastMethod = authClient.getLastUsedLoginMethod()
+const { data: session } = await useAsyncData("session", () => 
+  useAuth().getSession().then(res => res.data)
+)
+
+if (session.value) {
+  navigateTo(`${route.query.redirect || "/"}`)
+}
 
 const discordSignIn = async () => {
   const data = await authClient.signIn.social({
     provider: "discord",
-    callbackURL: `${config.frontendHost}`,
+    callbackURL: `${config.frontendHost}${route.query.redirect || ""}`,
   })
 }
 </script>
 
 <template>
   <main>
-    <h1>Login</h1>
+    <h1>Log in</h1>
 
     <div class="login-container">
       <div v-if="availability.discord">
-        <button @click="discordSignIn">Login with Discord</button>
+        <button @click="discordSignIn">Log in with Discord</button>
       </div>
     </div>
   </main>
 </template>
 
 <style>
-.supporter-list {
-  font-size: 20px;
-  list-style: none;
-  padding: 0;
-  margin: 8px;
-}
-
-.supporter-list > li {
-  user-select: none;
-  padding: 3px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 3px;
-}
-
-.link-icon {
-  cursor: pointer;
-  padding: .25rem;
-  line-height: 0;
-}
-
 .login-container {
   width: 100%;
   max-width: 32rem;
