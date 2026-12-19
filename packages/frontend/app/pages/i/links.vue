@@ -65,17 +65,22 @@ watch(currentPage, (value) => {
 
       <div v-for="link of links" class="link">
         <div>
-          <div class="grid grid-flow-col place-content-between gap-2">
-            <NuxtLink :to="`${config.frontendHost}/${link.id}`" class="inline-block" target="_blank">
-              <div class="text-2xl font-medium flex items-center gap-1">
-                <div class="wrap-anywhere">
-                  {{ config.frontendHost }}/{{ link.id }}
+          <div class="grid grid-flow-col place-content-between gap-1">
+            <div class="flex gap-1">
+              <NuxtLink :to="`${config.frontendHost}/${link.id}`" class="inline-block" target="_blank">
+                <div class="text-2xl font-medium flex items-center gap-1">
+                  <div class="wrap-anywhere">
+                    {{ config.frontendHost }}/{{ link.id }}
+                  </div>
+                  <div class="size-6">
+                    <Icon name="tabler:arrow-up-right" size="24" />
+                  </div>
                 </div>
-                <div class="size-6">
-                  <Icon name="tabler:arrow-up-right" size="24" />
-                </div>
-              </div>
-            </NuxtLink>
+              </NuxtLink>
+              <button class="size-10 flex justify-center items-center">
+                <Icon name="tabler:copy" size="28" />
+              </button>
+            </div>
             <DialogRoot>
               <DialogTrigger class="size-10 flex justify-center items-center bg-red-500 border-red-400 hover:bg-red-400 hover:border-red-300 active:bg-red-600 active:border-red-500">
                 <Icon name="tabler:trash" size="28" />
@@ -173,7 +178,6 @@ main {
 .links {
   max-width: 64rem;
   width: 100%;
-  min-height: 16rem;
   margin: 1.5rem 0;
 }
 
@@ -182,7 +186,8 @@ main {
   border: 1px solid rgb(100, 91, 122);
   border-radius: .75rem;
   margin: .5rem 0;
-  padding: .75rem 1rem;
+  padding: .5rem .75rem;
+  padding-right: .5rem;
   text-align: start;
 }
 </style>

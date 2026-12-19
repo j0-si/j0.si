@@ -6,6 +6,10 @@ export const authClient = createAuthClient({
   baseURL: config.backendHost,
   basePath: "/auth",
 
+  fetchOptions: {
+    credentials: "include",
+  },
+
   plugins: [
     lastLoginMethodClient(),
   ]

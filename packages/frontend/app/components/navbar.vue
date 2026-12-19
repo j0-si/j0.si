@@ -2,9 +2,11 @@
 import { authClient } from '~/lib/auth-client';
 
 const session = authClient.useSession()
+const route = useRoute()
 
 const logOut = async () => {
   await authClient.signOut()
+  location.reload()
 }
 </script>
 

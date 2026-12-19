@@ -73,5 +73,6 @@ export default defineNuxtConfig({
     head: {
       title: config.title || "",
     },
+    pageTransition: { name: 'page', mode: 'out-in' },
   },
 })

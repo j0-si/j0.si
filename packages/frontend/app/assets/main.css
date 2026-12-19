@@ -33,7 +33,7 @@ body {
 }
 
 main {
-  padding: 2rem 1.2rem;
+  padding: 1.6rem 1.2rem;
 }
 
 a {
@@ -72,4 +72,19 @@ option {
 
 @theme inline {
   --font-heading: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter-active {
+    transition: all .75s var(--ease-out-expo);
+  }
+  .page-leave-active {
+    transition: all 0.36s var(--ease-out-quart);
+  }
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 0;
+    filter: blur(.5rem);
+    transform: translateY(-.5rem);
+  }
 }

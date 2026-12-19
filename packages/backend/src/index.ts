@@ -27,7 +27,7 @@ const betterAuth = new Elysia({ name: 'better-auth' })
 const app = new Elysia()
 
 app.use(cors({
-  origin: process.env.HOSTNAME!,
+  origin: [process.env.HOSTNAME!],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   credentials: true,
   allowedHeaders: ["Content-Type", "Authorization"],
