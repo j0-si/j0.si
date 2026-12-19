@@ -26,5 +26,16 @@ export const auth = betterAuth({
 
   plugins: [
     lastLoginMethod(),
-  ]
+  ],
+
+  advanced: {
+    cookies: {
+      state: {
+        attributes: {
+          sameSite: "none",
+          secure: true,
+        },
+      },
+    },
+  },
 });
