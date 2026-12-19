@@ -1,15 +1,12 @@
 import { authClient } from "~/lib/auth-client";
 
-
-
 export default defineNuxtRouteMiddleware(async (to) => {
-  const auth = useAuth();
-  const session = await auth.getSession();
+	// const { data: session } = await authClient.useSession(useFetch);
+  const { data: session } = await useAsyncData("session", () => 
+    useAuth().getSession().then(res => res.data)
+  )
 
-
-  console.log("Auth session result:", session);
-
-	if (!session.data) {
+	if (!session.value) {
 		return navigateTo({ path: "/i/login", query: { redirect: to.fullPath } });
 	}
 });
