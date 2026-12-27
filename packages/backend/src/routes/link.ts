@@ -3,6 +3,8 @@ import { prisma } from '../prisma'
 import { getLink, isLinkDead, validateLinks, visitLink } from '../utils/link'
 import logger from '../utils/logger'
 
+const UNAVAILABLE_URL = 'https://unavailable.invalid';
+
 const elysia = new Elysia();
 
 async function linkHandler({ params, status, server, request }: Context) {
@@ -20,6 +22,13 @@ async function linkHandler({ params, status, server, request }: Context) {
     return status(404, {
       error: true, 
       message: 'LINK_NOT_FOUND'
+    });
+  }
+
+  if (link.url === UNAVAILABLE_URL) {
+    return status(410, {
+      error: true,
+      message: 'LINK_UNAVAILABLE'
     });
   }
   
