@@ -10,7 +10,7 @@ datasource db {
 model Link {
   id          String @id
   idLowercase String
-  url         String
+  url         String?
 
   caseSensitive Boolean   @default(false)
   expiresAt     DateTime?
