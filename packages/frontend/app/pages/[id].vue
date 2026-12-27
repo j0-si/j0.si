@@ -24,6 +24,16 @@ async function getLinkData(id: string): Promise<LinkData>  {
 const data = await getLinkData(id)
 
 if (data.error) {
+  if (data.error.message === "LINK_UNAVAILABLE") {
+    throw createError({
+      statusCode: 410,
+      statusMessage: "Link Unavailable",
+      data: {
+        link: true,
+      }
+    })
+  }
+
   throw createError({
     statusCode: 404,
     statusMessage: "Link not found",
