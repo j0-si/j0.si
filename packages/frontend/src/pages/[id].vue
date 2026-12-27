@@ -7,6 +7,9 @@ import type { LinkData } from '~/types/link';
 const id = route.params.id?.toString().replace(/\+$/, '');
 const isSuffixPlus = route.params.id?.toString().endsWith('+')
 
+const header = useResponseHeader('X-Robots-Tag')
+header.value = 'noindex, nofollow'
+
 if (!id) throw createError({
   statusCode: 400,
   statusMessage: "id not found",

@@ -1,10 +1,18 @@
 import { Elysia } from 'elysia'
 import { createLink, isLinkDead, validateLinks, type Link } from '../utils/link'
 import logger from '../utils/logger'
+import config from '../utils/config';
 
 const elysia = new Elysia();
 
-elysia.post("/shorten", async ({ body, set }) => {
+elysia.post("/shorten", async ({ body, set, status }) => {
+  if (!config.linkCreationEnabled) {
+    return status(503, {
+      error: true, 
+      message: 'LINK_CREATION_DISABLED'
+    });
+  }
+
   try {
     validateLinks()
 
