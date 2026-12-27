@@ -47,6 +47,12 @@ package-lock.json
 # prisma
 /src/generated/prisma
 
+# agents
+.agents
+.claude
+.cursor
+.devin
+
 # config
 config.ts
 config.dev.ts

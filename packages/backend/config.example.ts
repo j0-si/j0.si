@@ -6,4 +6,6 @@ export default {
   // check if the requested link is alive
   checkLinkAvailability: false,
 
+  // enable new link creation
+  linkCreationEnabled: true,
 }
