@@ -8,8 +8,6 @@ function setAlerts(newValue: Alert[]) {
 }
 
 provide("alerts", { alerts, setAlerts })
-
-
 </script>
 
 <template>

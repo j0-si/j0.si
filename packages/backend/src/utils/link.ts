@@ -21,6 +21,8 @@ async function fetchRobots(url: string | URL): Promise<string> {
 const userAgent = process.env.USER_AGENT || "UnnamedUserAgentFromj0.siClone/1.0"
 
 export async function isLinkDead(url: string): Promise<boolean> {
+  if (!config.checkLinkAvailability) return false;
+
   const robotsTxtDest = new URL('/robots.txt', url);
   const robots = robotsParser(robotsTxtDest.href, await fetchRobots(url))
 

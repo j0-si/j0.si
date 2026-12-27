@@ -1,5 +1,6 @@
-ignoredBuiltDependencies:
-  - esbuild
-
-onlyBuiltDependencies:
-  - '@tailwindcss/oxide'
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+permissions:
+  dotenv:
+    skills: false

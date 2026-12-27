@@ -5,7 +5,7 @@ import config from '../utils/config';
 
 const elysia = new Elysia();
 
-elysia.post("/shorten", async ({ body, set, status }) => {
+elysia.post("/shorten", async ({ body, set, server, request, status }) => {
   if (!config.linkCreationEnabled) {
     return status(503, {
       error: true, 
@@ -77,7 +77,7 @@ elysia.post("/shorten", async ({ body, set, status }) => {
       return result;
     }
 
-    logger.info(`shorten /${result.link?.id} ${JSON.stringify(result, null, 2)}`)
+    logger.info(`${server?.requestIP(request)?.address} shorten /${result.link?.id} ${JSON.stringify(result, null, 2)}`)
 
     return result;
   } catch (error) {
