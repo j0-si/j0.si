@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "bun run --define:process.env.NODE_ENV='\"production\"' --env-file=.env src/index.ts",
+    "start": "cross-env NODE_ENV=production bun run --env-file=.env src/index.ts",
     "dev": "bun run --env-file=.env.dev --watch src/index.ts",
     "studio": "prisma studio",
     "studio:dev": "bun run --env-file=.env.dev prisma studio",
@@ -25,6 +25,7 @@
   "devDependencies": {
     "@types/pg": "^8.23.1",
     "bun-types": "^1.4.5",
+    "cross-env": "^10.1.0",
     "prisma": "^8.0.0-rc.43"
   },
   "module": "src/index.js"
