@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "NODE_ENV=production && bun run --env-file=.env src/index.ts",
+    "start": "bun run --define:process.env.NODE_ENV='\"production\"' --env-file=.env src/index.ts",
     "dev": "bun run --env-file=.env.dev --watch src/index.ts",
     "studio": "prisma studio",
     "studio:dev": "bun run --env-file=.env.dev prisma studio",
